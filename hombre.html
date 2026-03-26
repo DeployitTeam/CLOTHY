@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hombre — CLOTHY</title>
+  <meta name="description"
+    content="CLOTHY — Moda urbana con propósito. Streetwear premium, elegancia casual y accesorios exclusivos. Colección Otoño/Invierno 2026. Envío gratis +$150." />
+  <script>
+    // Prevent flash of wrong theme on load
+    (function () {
+      var t = localStorage.getItem('clothy-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <!-- Logo -->
+      <a href="index.html" class="navbar__logo">CLOTH<span>Y</span></a>
+
+      <!-- Navigation Links (Desktop) -->
+      <div class="navbar__links">
+        <a href="clothes.html" class="navbar__link">Clothes</a>
+        <a href="new-collection.html" class="navbar__link">New Collection</a>
+        <a href="contacto.html" class="navbar__link">Contacto</a>
+      </div>
+
+      <!-- Icons -->
+      <div class="navbar__icons">
+        <!-- Search -->
+        <button class="navbar__icon-btn" id="search-btn" aria-label="Buscar">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+        </button>
+
+        <!-- Cart -->
+        <button class="navbar__icon-btn" id="cart-btn" aria-label="Carrito">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+          </svg>
+          <span class="navbar__cart-badge">0</span>
+        </button>
+
+        <!-- Login -->
+        <button class="navbar__icon-btn" id="login-btn" aria-label="Iniciar Sesión">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+          </svg>
+        </button>
+
+        <!-- Hamburger (Mobile) -->
+        <button class="navbar__hamburger" id="hamburger-btn" aria-label="Menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="clothes.html">Clothes</a>
+    <a href="new-collection.html">New Collection</a>
+    <a href="contacto.html">Contacto</a>
+  </div>
+
+      <!-- ========== SEARCH DROPDOWN ========== -->
+  <div class="search-dropdown" id="search-overlay">
+    <div class="container search-dropdown__inner">
+      <div class="search-dropdown__top">
+        <svg class="search-dropdown__icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+        </svg>
+        <input type="text" class="search-dropdown__input" placeholder="Buscar..." id="search-input" autocomplete="off" />
+        <button class="search-dropdown__close" id="search-close" aria-label="Cerrar búsqueda">✕</button>
+      </div>
+
+      <div class="search-dropdown__quicklinks">
+        <a href="hombre.html" class="quicklink">Hombre</a>
+        <a href="mujer.html" class="quicklink">Mujer</a>
+        <a href="accesorios.html" class="quicklink">Accesorios</a>
+              </div>
+      
+      <div class="search-dropdown__filters">
+        <div class="filter-col">
+          <h4>Prendas</h4>
+          <div class="pill-options">
+            <label class="pill-check"><input type="checkbox"><span>Tops</span></label>
+            <label class="pill-check"><input type="checkbox"><span>Pantalones</span></label>
+            <label class="pill-check"><input type="checkbox"><span>Outerwear</span></label>
+          </div>
+        </div>
+        <div class="filter-col">
+          <h4>Colores</h4>
+          <div class="color-options">
+            <button class="color-dot" style="background:#000;" aria-label="Negro"></button>
+            <button class="color-dot" style="background:#f5f5f5; border:1px solid #ccc;" aria-label="Blanco"></button>
+            <button class="color-dot" style="background:#c9a96e;" aria-label="Khaki"></button>
+            <button class="color-dot" style="background:#4a5568;" aria-label="Gris"></button>
+          </div>
+        </div>
+        <div class="filter-col">
+          <h4>Talles</h4>
+          <div class="size-options">
+            <label class="size-check"><input type="checkbox"><span>S</span></label>
+            <label class="size-check"><input type="checkbox"><span>M</span></label>
+            <label class="size-check"><input type="checkbox"><span>L</span></label>
+            <label class="size-check"><input type="checkbox"><span>XL</span></label>
+          </div>
+        </div>
+        <div class="filter-col action-col" style="display:flex; align-items:flex-end;">
+          <button class="btn btn--primary" style="width: 100%; height: 48px;">Aplicar Filtros</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- ========== CLOTHES PAGE ========== -->
+  <main class="page-content">
+    <header class="page-header sticky-header">
+      <h1>Our Products</h1>
+    </header>
+
+    <section class="shop-grid">
+      <article class="product-card">
+        <div class="product-card__img-wrap">
+          <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&q=80&w=800"
+            alt="Hoodie" class="product-card__img">
+        </div>
+        <div class="product-card__bottom">
+          <div class="product-card__info">
+            <h3 class="product-card__title">Essential Hoodie</h3>
+            <span class="product-card__price">120.000,00 ARS</span>
+          </div>
+          <button class="product-card__add" aria-label="Add to cart">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+          </button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-card__img-wrap">
+          <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&q=80&w=800"
+            alt="Jacket" class="product-card__img">
+        </div>
+        <div class="product-card__bottom">
+          <div class="product-card__info">
+            <h3 class="product-card__title">Utility Jacket</h3>
+            <span class="product-card__price">190.000,00 ARS</span>
+          </div>
+          <button class="product-card__add" aria-label="Add to cart">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+          </button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-card__img-wrap">
+          <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&q=80&w=800"
+            alt="Pants" class="product-card__img">
+        </div>
+        <div class="product-card__bottom">
+          <div class="product-card__info">
+            <h3 class="product-card__title">Cargo Pants</h3>
+            <span class="product-card__price">145.000,00 ARS</span>
+          </div>
+          <button class="product-card__add" aria-label="Add to cart">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+          </button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-card__img-wrap">
+          <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&q=80&w=800"
+            alt="T-Shirt" class="product-card__img">
+        </div>
+        <div class="product-card__bottom">
+          <div class="product-card__info">
+            <h3 class="product-card__title">Oversized Tee</h3>
+            <span class="product-card__price">65.000,00 ARS</span>
+          </div>
+          <button class="product-card__add" aria-label="Add to cart">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+          </button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-card__img-wrap">
+          <img src="https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&q=80&w=800"
+            alt="Beanie" class="product-card__img">
+        </div>
+        <div class="product-card__bottom">
+          <div class="product-card__info">
+            <h3 class="product-card__title">Signature Beanie</h3>
+            <span class="product-card__price">40.000,00 ARS</span>
+          </div>
+          <button class="product-card__add" aria-label="Add to cart">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+          </button>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-card__img-wrap">
+          <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&q=80&w=800"
+            alt="Sweater" class="product-card__img">
+        </div>
+        <div class="product-card__bottom">
+          <div class="product-card__info">
+            <h3 class="product-card__title">Knit Sweater</h3>
+            <span class="product-card__price">160.000,00 ARS</span>
+          </div>
+          <button class="product-card__add" aria-label="Add to cart">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+  <!-- ========== LOGIN MODAL ========== -->
+  <div class="login-modal" id="login-modal">
+    <div class="login-modal__backdrop" id="login-backdrop"></div>
+    <div class="login-modal__card">
+      <div class="login-modal__gradient"></div>
+
+      <!-- Close button -->
+      <button class="login-modal__close" id="login-close" aria-label="Cerrar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Back button (hidden-by-default, shown for signup/forgot) -->
+      <button class="login-modal__back" id="login-back" aria-label="Volver" style="display:none;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m0 0l7 7m-7-7l7-7" />
+        </svg>
+      </button>
+
+      <div class="login-modal__body">
+
+        <!-- ===== SIGN IN VIEW ===== -->
+        <div class="auth-view active" id="view-signin">
+          <div class="login-modal__header">
+            <h2>Bienvenido</h2>
+            <p>Inicia sesión en tu cuenta</p>
+          </div>
+
+          <div class="login-modal__error" id="signin-error"></div>
+
+          <form id="signin-form">
+            <div class="form-group">
+              <label for="signin-email">Email</label>
+              <input type="email" id="signin-email" placeholder="tu@email.com" required />
+            </div>
+            <div class="form-group">
+              <label for="signin-password">Contraseña</label>
+              <div class="input-wrap">
+                <input type="password" id="signin-password" placeholder="••••••••" required minlength="8" />
+                <button type="button" class="toggle-password" data-target="signin-password"
+                  aria-label="Mostrar contraseña">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label><input type="checkbox" /> Recuérdame</label>
+              <button type="button" class="forgot-link" id="goto-forgot">¿Olvidaste tu contraseña?</button>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full" id="signin-submit">Iniciar Sesión</button>
+          </form>
+
+          <div class="login-modal__separator">O continúa con</div>
+
+          <button class="btn--google">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                fill="#4285F4" />
+              <path
+                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                fill="#34A853" />
+              <path
+                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                fill="#FBBC05" />
+              <path
+                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                fill="#EA4335" />
+            </svg>
+            Google
+          </button>
+
+          <div class="login-modal__footer">
+            ¿No tienes cuenta? <button id="goto-signup">Crear una</button>
+          </div>
+        </div>
+
+        <!-- ===== SIGN UP VIEW ===== -->
+        <div class="auth-view" id="view-signup">
+          <div class="login-modal__header">
+            <h2>Crear Cuenta</h2>
+            <p>Únete a la comunidad CLOTHY</p>
+          </div>
+
+          <div class="login-modal__error" id="signup-error"></div>
+
+          <form id="signup-form">
+            <div class="form-group">
+              <label for="signup-name">Nombre</label>
+              <input type="text" id="signup-name" placeholder="Tu nombre" required minlength="2" />
+            </div>
+            <div class="form-group">
+              <label for="signup-email">Email</label>
+              <input type="email" id="signup-email" placeholder="tu@email.com" required />
+            </div>
+            <div class="form-group">
+              <label for="signup-password">Contraseña</label>
+              <div class="input-wrap">
+                <input type="password" id="signup-password" placeholder="Mínimo 8 caracteres" required minlength="8" />
+                <button type="button" class="toggle-password" data-target="signup-password"
+                  aria-label="Mostrar contraseña">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group form-terms">
+              <label>
+                <input type="checkbox" id="signup-terms" required />
+                <span>
+                  Acepto los <a href="#">Términos</a> y la <a href="#">Política de Privacidad</a>
+                </span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full" id="signup-submit">Crear Cuenta</button>
+          </form>
+
+          <div class="login-modal__separator">O continúa con</div>
+
+          <button class="btn--google">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                fill="#4285F4" />
+              <path
+                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                fill="#34A853" />
+              <path
+                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                fill="#FBBC05" />
+              <path
+                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                fill="#EA4335" />
+            </svg>
+            Google
+          </button>
+
+          <div class="login-modal__footer">
+            ¿Ya tienes cuenta? <button id="goto-signin-from-signup">Iniciar Sesión</button>
+          </div>
+        </div>
+
+        <!-- ===== FORGOT PASSWORD VIEW ===== -->
+        <div class="auth-view" id="view-forgot">
+          <div class="login-modal__header">
+            <h2>Recuperar Contraseña</h2>
+            <p>Ingresa tu email para recibir un enlace de recuperación</p>
+          </div>
+
+          <div class="login-modal__error" id="forgot-error"></div>
+
+          <form id="forgot-form">
+            <div class="form-group">
+              <label for="forgot-email">Email</label>
+              <input type="email" id="forgot-email" placeholder="tu@email.com" required />
+            </div>
+            <button type="submit" class="btn btn--primary btn--full" id="forgot-submit">Enviar Enlace</button>
+          </form>
+
+          <div class="login-modal__footer">
+            ¿Recuerdas tu contraseña? <button id="goto-signin-from-forgot">Iniciar Sesión</button>
+          </div>
+        </div>
+
+        <!-- ===== RESET SUCCESS VIEW ===== -->
+        <div class="auth-view" id="view-reset-success">
+          <div class="reset-success">
+            <div class="reset-success__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+              </svg>
+            </div>
+            <h2>Revisa tu Email</h2>
+            <p>
+              Te enviamos un enlace de recuperación de contraseña.
+            </p>
+            <button class="btn btn--outline" id="goto-signin-from-reset">Volver a Iniciar Sesión</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" id="footer">
+    <div class="footer__top-glow"></div>
+    <div class="container">
+      <div class="footer__grid">
+        <!-- Brand -->
+        <div class="footer__brand" id="footer-brand">
+          <div class="footer__brand-logo">CLOTH<span>Y</span></div>
+          <p>Moda urbana con propósito. Diseñada para quienes eligen calidad, autenticidad y estilo consciente.</p>
+          <p class="footer__copyright">© 2026 CLOTHY. Todos los derechos reservados.</p>
+        </div>
+
+        <!-- Link Sections -->
+        <div class="footer__sections">
+          <div class="footer__section" id="footer-sec-1">
+            <h4>Tienda</h4>
+            <ul>
+              <li><a href="#new-arrivals">Lo Nuevo</a></li>
+              <li><a href="#">Hombre</a></li>
+              <li><a href="#">Mujer</a></li>
+              <li><a href="#">Unisex</a></li>
+              <li><a href="#">Accesorios</a></li>
+            </ul>
+          </div>
+          <div class="footer__section" id="footer-sec-2">
+            <h4>Compañía</h4>
+            <ul>
+              <li><a href="#">Nuestra Historia</a></li>
+              <li><a href="#">Sostenibilidad</a></li>
+              <li><a href="#">Prensa</a></li>
+              <li><a href="#">Trabaja con Nosotros</a></li>
+            </ul>
+          </div>
+          <div class="footer__section" id="footer-sec-3">
+            <h4>Ayuda</h4>
+            <ul>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Guía de Tallas</a></li>
+              <li><a href="#">Envíos y Devoluciones</a></li>
+              <li><a href="#">Contacto</a></li>
+            </ul>
+          </div>
+          <div class="footer__section" id="footer-sec-4">
+            <h4>Síguenos</h4>
+            <ul>
+              <li>
+                <a href="#">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                  Instagram
+                </a>
+              </li>
+              <li>
+                <a href="#">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+                  </svg>
+                  TikTok
+                </a>
+              </li>
+              <li>
+                <a href="#">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                      d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.13C5.12 19.56 12 19.56 12 19.56s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.43z" />
+                    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+                  </svg>
+                  YouTube
+                </a>
+              </li>
+              <li>
+                <a href="#">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                      d="M12 2C6.477 2 2 6.477 2 12c0 4.236 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.598-.299-1.482c0-1.388.806-2.425 1.809-2.425.853 0 1.265.64 1.265 1.408 0 .858-.546 2.14-.828 3.33-.236.995.499 1.806 1.481 1.806 1.778 0 3.144-1.874 3.144-4.58 0-2.393-1.72-4.068-4.177-4.068-2.845 0-4.515 2.135-4.515 4.34 0 .859.331 1.781.745 2.282a.3.3 0 01.069.288l-.278 1.133c-.044.183-.145.222-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2z" />
+                  </svg>
+                  Pinterest
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>Envío gratis en compras +$150 · Devoluciones gratis 30 días · Pagos seguros SSL</p>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema">
+          <!-- Moon icon (shown in dark mode) -->
+          <svg class="theme-toggle__moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+          <!-- Sun icon (shown in light mode) -->
+          <svg class="theme-toggle__sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <span>Modo Claro</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script src="app.js"></script>
+</body>
+
+</html>

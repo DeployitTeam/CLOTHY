@@ -38,11 +38,27 @@ document.addEventListener('DOMContentLoaded', () => {
   // 2. MOBILE MENU
   // ============================================
   hamburgerBtn.addEventListener('click', () => {
+    const isOpening = !mobileMenu.classList.contains('open');
     mobileMenu.classList.toggle('open');
+    hamburgerBtn.classList.toggle('is-open');
+
+    // On mobile: force glass effect while menu is open
+    if (window.innerWidth < 1024) {
+      if (isOpening) {
+        navbar.classList.add('scrolled');
+      } else if (window.scrollY <= 50) {
+        navbar.classList.remove('scrolled');
+      }
+    }
   });
 
   window.closeMobileMenu = () => {
     mobileMenu.classList.remove('open');
+    hamburgerBtn.classList.remove('is-open');
+    // Remove glass only if not scrolled
+    if (window.innerWidth < 1024 && window.scrollY <= 50) {
+      navbar.classList.remove('scrolled');
+    }
   };
 
   // ============================================
@@ -74,112 +90,114 @@ document.addEventListener('DOMContentLoaded', () => {
   // ============================================
   // 4. HERO — Scroll Expand Effect
   // ============================================
-  let scrollProgress = 0;
-  let mediaFullyExpanded = false;
-  const isMobile = () => window.innerWidth < 768;
+  const heroSectionExists = document.getElementById('hero');
+  
+  if (heroSectionExists) {
+    let scrollProgress = 0;
+    let mediaFullyExpanded = false;
+    const isMobile = () => window.innerWidth < 768;
 
-  function updateHero() {
-    const progress = scrollProgress;
-    const mobile = isMobile();
+    function updateHero() {
+      const progress = scrollProgress;
+      const mobile = isMobile();
 
-    // Media dimensions
-    const mediaW = 300 + progress * (mobile ? 650 : 1250);
-    const mediaH = 400 + progress * (mobile ? 200 : 400);
+      // Media dimensions
+      const mediaW = 300 + progress * (mobile ? 650 : 1250);
+      const mediaH = 400 + progress * (mobile ? 200 : 400);
 
-    heroMedia.style.width  = `${mediaW}px`;
-    heroMedia.style.height = `${mediaH}px`;
-    heroMedia.style.maxWidth  = '95vw';
-    heroMedia.style.maxHeight = '85vh';
+      heroMedia.style.width  = `${mediaW}px`;
+      heroMedia.style.height = `${mediaH}px`;
+      heroMedia.style.maxWidth  = '95vw';
+      heroMedia.style.maxHeight = '85vh';
 
-    // Background opacity
-    heroBg.style.opacity = 1 - progress;
+      // Background opacity
+      heroBg.style.opacity = 1 - progress;
 
-    // Media overlay
-    heroMediaOverlay.style.opacity = 0.45 - progress * 0.3;
+      // Media overlay
+      heroMediaOverlay.style.opacity = 0.45 - progress * 0.3;
 
-    // Fade out main title as image expands
-    if (heroTitle) {
-      heroTitle.style.opacity = Math.max(1 - progress * 2, 0);
-    }
-  }
-
-  // Desktop: wheel event
-  window.addEventListener('wheel', (e) => {
-    if (mediaFullyExpanded && e.deltaY < 0 && window.scrollY <= 5) {
-      mediaFullyExpanded = false;
-      scrollProgress = 0.99;
-      e.preventDefault();
-      updateHero();
-    } else if (!mediaFullyExpanded) {
-      e.preventDefault();
-      const delta = e.deltaY * 0.0009;
-      scrollProgress = Math.min(Math.max(scrollProgress + delta, 0), 1);
-      
-      if (scrollProgress >= 1) {
-        mediaFullyExpanded = true;
+      // Fade out main title as image expands
+      if (heroTitle) {
+        heroTitle.style.opacity = Math.max(1 - progress * 2, 0);
       }
-      updateHero();
     }
-  }, { passive: false });
 
-  // Mobile: touch events
-  let touchStartY = 0;
-
-  window.addEventListener('touchstart', (e) => {
-    touchStartY = e.touches[0].clientY;
-  }, { passive: false });
-
-  window.addEventListener('touchmove', (e) => {
-    if (!touchStartY) return;
-    const touchY = e.touches[0].clientY;
-    const deltaY = touchStartY - touchY;
-
-    if (mediaFullyExpanded && deltaY < -20 && window.scrollY <= 5) {
-      mediaFullyExpanded = false;
-      scrollProgress = 0.99;
-      e.preventDefault();
-      updateHero();
-    } else if (!mediaFullyExpanded) {
-      e.preventDefault();
-      const factor = deltaY < 0 ? 0.008 : 0.005;
-      const delta = deltaY * factor;
-      scrollProgress = Math.min(Math.max(scrollProgress + delta, 0), 1);
-
-      if (scrollProgress >= 1) {
-        mediaFullyExpanded = true;
+    // Desktop: wheel event
+    window.addEventListener('wheel', (e) => {
+      if (mediaFullyExpanded && e.deltaY < 0 && window.scrollY <= 5) {
+        mediaFullyExpanded = false;
+        scrollProgress = 0.99;
+        e.preventDefault();
+        updateHero();
+      } else if (!mediaFullyExpanded) {
+        e.preventDefault();
+        const delta = e.deltaY * 0.0009;
+        scrollProgress = Math.min(Math.max(scrollProgress + delta, 0), 1);
+        
+        if (scrollProgress >= 1) {
+          mediaFullyExpanded = true;
+        }
+        updateHero();
       }
-      updateHero();
-      touchStartY = touchY;
-    }
-  }, { passive: false });
+    }, { passive: false });
 
-  window.addEventListener('touchend', () => {
-    touchStartY = 0;
-  });
+    // Mobile: touch events
+    let touchStartY = 0;
 
-  // Lock scroll while hero is expanding
-  window.addEventListener('scroll', () => {
-    if (!mediaFullyExpanded) {
-      window.scrollTo(0, 0);
-    }
-  });
+    window.addEventListener('touchstart', (e) => {
+      touchStartY = e.touches[0].clientY;
+    }, { passive: false });
 
-  // Initial render
-  updateHero();
+    window.addEventListener('touchmove', (e) => {
+      if (!touchStartY) return;
+      const touchY = e.touches[0].clientY;
+      const deltaY = touchStartY - touchY;
 
-  // ============================================
-  // 4.1 HERO — ETHEREAL BACKGROUND ANIMATION
-  // ============================================
-  const hueMatrix = document.getElementById('hue-rotate-matrix');
-  if (hueMatrix) {
-    // We want a full 360 rotation over roughly 5.8s (like React 90 speed / 25)
-    // 360 / 5.8 = ~62 deg/sec
-    function animateEthereal(timestamp) {
-      const degrees = (timestamp / 1000) * 62;
-      hueMatrix.setAttribute('values', (degrees % 360).toString());
+      if (mediaFullyExpanded && deltaY < -20 && window.scrollY <= 5) {
+        mediaFullyExpanded = false;
+        scrollProgress = 0.99;
+        e.preventDefault();
+        updateHero();
+      } else if (!mediaFullyExpanded) {
+        e.preventDefault();
+        const factor = deltaY < 0 ? 0.008 : 0.005;
+        const delta = deltaY * factor;
+        scrollProgress = Math.min(Math.max(scrollProgress + delta, 0), 1);
+
+        if (scrollProgress >= 1) {
+          mediaFullyExpanded = true;
+        }
+        updateHero();
+        touchStartY = touchY;
+      }
+    }, { passive: false });
+
+    window.addEventListener('touchend', () => {
+      touchStartY = 0;
+    });
+
+    // Lock scroll while hero is expanding
+    window.addEventListener('scroll', () => {
+      if (!mediaFullyExpanded) {
+        window.scrollTo(0, 0);
+      }
+    });
+
+    // Initial render
+    updateHero();
+
+    // ============================================
+    // 4.1 HERO — ETHEREAL BACKGROUND ANIMATION
+    // ============================================
+    const hueMatrix = document.getElementById('hue-rotate-matrix');
+    if (hueMatrix) {
+      function animateEthereal(timestamp) {
+        const degrees = (timestamp / 1000) * 62;
+        hueMatrix.setAttribute('values', (degrees % 360).toString());
+        requestAnimationFrame(animateEthereal);
+      }
       requestAnimationFrame(animateEthereal);
     }
-    requestAnimationFrame(animateEthereal);
   }
 
   // ============================================
@@ -414,4 +432,30 @@ document.addEventListener('DOMContentLoaded', () => {
     submitBtn.disabled = false;
     showAuthView('reset-success');
   });
+
+  // ============================================
+  // 8. THEME TOGGLE (Light / Dark Mode)
+  // ============================================
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeLabel  = themeToggle ? themeToggle.querySelector('span') : null;
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (themeLabel) {
+      themeLabel.textContent = theme === 'dark' ? 'Modo Claro' : 'Modo Oscuro';
+    }
+  }
+
+  // Restore saved preference (or default dark)
+  const savedTheme = localStorage.getItem('clothy-theme') || 'dark';
+  applyTheme(savedTheme);
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      localStorage.setItem('clothy-theme', next);
+    });
+  }
 });

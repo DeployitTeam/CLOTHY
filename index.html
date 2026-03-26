@@ -7,6 +7,13 @@
   <title>CLOTHY — Moda Urbana Premium | Streetwear & Elegancia Casual</title>
   <meta name="description"
     content="CLOTHY — Moda urbana con propósito. Streetwear premium, elegancia casual y accesorios exclusivos. Colección Otoño/Invierno 2026. Envío gratis +$150." />
+  <script>
+    // Prevent flash of wrong theme on load
+    (function(){
+      var t = localStorage.getItem('clothy-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 
@@ -16,14 +23,13 @@
   <nav class="navbar" id="navbar">
     <div class="container navbar__inner">
       <!-- Logo -->
-      <a href="#" class="navbar__logo">CLOTH<span>Y</span></a>
+      <a href="#hero" class="navbar__logo">CLOTH<span>Y</span></a>
 
       <!-- Navigation Links (Desktop) -->
       <div class="navbar__links">
-        <a href="#hero" class="navbar__link">Inicio</a>
-        <a href="#features" class="navbar__link">Colección</a>
-        <a href="#new-arrivals" class="navbar__link">Nuevos</a>
-        <a href="#footer" class="navbar__link">Contacto</a>
+        <a href="clothes.html" class="navbar__link">Clothes</a>
+        <a href="new-collection.html" class="navbar__link">New Collection</a>
+        <a href="contacto.html" class="navbar__link">Contacto</a>
       </div>
 
       <!-- Icons -->
@@ -63,31 +69,61 @@
 
   <!-- Mobile Menu -->
   <div class="mobile-menu" id="mobile-menu">
-    <a href="#hero" onclick="closeMobileMenu()">Inicio</a>
-    <a href="#features" onclick="closeMobileMenu()">Colección</a>
-    <a href="#new-arrivals" onclick="closeMobileMenu()">Nuevos</a>
-    <a href="#footer" onclick="closeMobileMenu()">Contacto</a>
+    <a href="clothes.html">Clothes</a>
+    <a href="new-collection.html">New Collection</a>
+    <a href="contacto.html">Contacto</a>
   </div>
 
-  <!-- ========== SEARCH OVERLAY ========== -->
-  <div class="search-overlay" id="search-overlay">
-    <button class="search-overlay__close" id="search-close" aria-label="Cerrar búsqueda">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
-        stroke="currentColor" stroke-width="1.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-      </svg>
-    </button>
-    <div class="search-overlay__inner">
-      <div class="search-overlay__input-wrap">
-        <svg class="search-overlay__icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none"
-          viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-          <path stroke-linecap="round" stroke-linejoin="round"
-            d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+      <!-- ========== SEARCH DROPDOWN ========== -->
+  <div class="search-dropdown" id="search-overlay">
+    <div class="container search-dropdown__inner">
+      <div class="search-dropdown__top">
+        <svg class="search-dropdown__icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
         </svg>
-        <input type="text" class="search-overlay__input" placeholder="Buscar productos, categorías..." id="search-input"
-          autocomplete="off" />
+        <input type="text" class="search-dropdown__input" placeholder="Buscar..." id="search-input" autocomplete="off" />
+        <button class="search-dropdown__close" id="search-close" aria-label="Cerrar búsqueda">✕</button>
+      </div>
+
+      <div class="search-dropdown__quicklinks">
+        <a href="hombre.html" class="quicklink">Hombre</a>
+        <a href="mujer.html" class="quicklink">Mujer</a>
+        <a href="accesorios.html" class="quicklink">Accesorios</a>
+              </div>
+      
+      <div class="search-dropdown__filters">
+        <div class="filter-col">
+          <h4>Prendas</h4>
+          <div class="pill-options">
+            <label class="pill-check"><input type="checkbox"><span>Tops</span></label>
+            <label class="pill-check"><input type="checkbox"><span>Pantalones</span></label>
+            <label class="pill-check"><input type="checkbox"><span>Outerwear</span></label>
+          </div>
+        </div>
+        <div class="filter-col">
+          <h4>Colores</h4>
+          <div class="color-options">
+            <button class="color-dot" style="background:#000;" aria-label="Negro"></button>
+            <button class="color-dot" style="background:#f5f5f5; border:1px solid #ccc;" aria-label="Blanco"></button>
+            <button class="color-dot" style="background:#c9a96e;" aria-label="Khaki"></button>
+            <button class="color-dot" style="background:#4a5568;" aria-label="Gris"></button>
+          </div>
+        </div>
+        <div class="filter-col">
+          <h4>Talles</h4>
+          <div class="size-options">
+            <label class="size-check"><input type="checkbox"><span>S</span></label>
+            <label class="size-check"><input type="checkbox"><span>M</span></label>
+            <label class="size-check"><input type="checkbox"><span>L</span></label>
+            <label class="size-check"><input type="checkbox"><span>XL</span></label>
+          </div>
+        </div>
+        <div class="filter-col action-col" style="display:flex; align-items:flex-end;">
+          <button class="btn btn--primary" style="width: 100%; height: 48px;">Aplicar Filtros</button>
+        </div>
       </div>
     </div>
+  </div>
   </div>
 
   <!-- ========== HERO SECTION (Scroll Expand) ========== -->
@@ -151,9 +187,10 @@
           <p class="parallax-desc">vestirse es mucho más que cubrir la piel; es el acto sagrado de manifestar la propia
             naturaleza. En esta colección, cada silueta ha sido concebida como un puente entre lo visible y lo
             invisible, donde la tela se convierte en una extensión de tu propio misterio.</p>
+          <a href="mujer.html" class="btn-shop-now" id="shop-now-mujeres">Shop Now</a>
         </div>
         <div class="parallax-img-wrap" id="parallax-img-1">
-          <img src="assets/images/parallax-1.jpg" alt="Section 1"
+          <img src="FotosSelection/MUJERSELECTION.png" alt="Colección Mujeres"
             class="parallax-img" />
         </div>
       </div>
@@ -165,9 +202,10 @@
           <p class="parallax-desc">la elegancia no es un estado, sino una acción. cada prenda de esta colección ha sido
             diseñada para ser un acto de autoridad silenciosa, donde la forma y la función se encuentran para definir
             un nuevo lenguaje de poder masculino.</p>
+          <a href="hombre.html" class="btn-shop-now" id="shop-now-hombres">Shop Now</a>
         </div>
         <div class="parallax-img-wrap" id="parallax-img-2">
-          <img src="assets/images/parallax-2.jpg" alt="Section 2"
+          <img src="FotosSelection/HOMBRESELECTION.png" alt="Colección Hombres"
             class="parallax-img" />
         </div>
       </div>
@@ -179,9 +217,10 @@
           <p class="parallax-desc">los accesorios no son meros complementos; son la firma invisible de tu estilo. cada
             pieza de esta colección ha sido diseñada para dialogar con tu esencia, añadiendo capas de significado a tu
             presencia.</p>
+          <a href="accesorios.html" class="btn-shop-now" id="shop-now-accesorios">Shop Now</a>
         </div>
         <div class="parallax-img-wrap" id="parallax-img-3">
-          <img src="assets/images/parallax-3.jpg" alt="Section 3"
+          <img src="FotosSelection/ACCESORIOSSELECTION.png" alt="Colección Accesorios"
             class="parallax-img" />
         </div>
       </div>
@@ -199,6 +238,7 @@
         <div class="slide-text">
           <span>BETWEEN SHADOW</span>
           <span>AND LIGHT</span>
+          <a href="new-collection.html" class="btn-new-collection" id="new-collection-1">New Collection</a>
         </div>
       </div>
       <div class="slide"
@@ -206,6 +246,7 @@
         <div class="slide-text">
           <span>SILENCE SPEAKS</span>
           <span>THROUGH FORM</span>
+          <a href="new-collection.html" class="btn-new-collection" id="new-collection-2">New Collection</a>
         </div>
       </div>
       <div class="slide"
@@ -213,6 +254,7 @@
         <div class="slide-text">
           <span>ESSENCE BEYOND</span>
           <span>PERCEPTION</span>
+          <a href="new-collection.html" class="btn-new-collection" id="new-collection-3">New Collection</a>
         </div>
       </div>
       <div class="slide"
@@ -220,6 +262,7 @@
         <div class="slide-text">
           <span>TRUTH IN</span>
           <span>EMPTINESS</span>
+          <a href="new-collection.html" class="btn-new-collection" id="new-collection-4">New Collection</a>
         </div>
       </div>
       <div class="slide"
@@ -227,6 +270,7 @@
         <div class="slide-text">
           <span>SURRENDER TO</span>
           <span>THE VOID</span>
+          <a href="new-collection.html" class="btn-new-collection" id="new-collection-5">New Collection</a>
         </div>
       </div>
 
@@ -534,6 +578,21 @@
 
       <div class="footer__bottom">
         <p>Envío gratis en compras +$150 · Devoluciones gratis 30 días · Pagos seguros SSL</p>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema">
+          <!-- Moon icon (shown in dark mode) -->
+          <svg class="theme-toggle__moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+          <!-- Sun icon (shown in light mode) -->
+          <svg class="theme-toggle__sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <span>Modo Claro</span>
+        </button>
       </div>
     </div>
   </footer>
